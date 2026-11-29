@@ -1,4 +1,4 @@
-const qasf = require("./ركوب");
+const qasf = require("./قصف");
 
 const COMMAND_PREFIX = "تغير جريدة";
 

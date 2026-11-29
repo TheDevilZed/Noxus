@@ -51,7 +51,7 @@ function getCpuUsage() {
 }
 
 module.exports = {
-  name: "زينوكس",
+  name: "حالة",
 
   async execute(api, event) {
     const threadID = String(event.threadID);

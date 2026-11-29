@@ -101,14 +101,14 @@ function createCommandContext() {
       return;
     }
 
-    if (body === "زينوكس") {
+    if (body === "حالة") {
       if (!isAdmin(senderID)) return;
-      const cmd = commands.get("زينوكس");
+      const cmd = commands.get("حالة");
       if (cmd) {
         cmd
           .execute(api, event)
           .catch((e) =>
-            console.error("[الأسطورة جان] خطأ في أمر زينوكس:", e.message || e),
+            console.error("[الأسطورة جان] خطأ في أمر حالة:", e.message || e),
           );
       }
       return;
@@ -181,13 +181,13 @@ function createCommandContext() {
       return;
     }
 
-    if (body === "ركوب" || body === "ركوب ايقاف" || body === "ركوب إيقاف") {
+    if (body === "قصف" || body === "قصف ايقاف" || body === "قصف إيقاف") {
       if (!isAdmin(senderID)) return;
-      const cmd = commands.get("ركوب");
+      const cmd = commands.get("قصف");
       if (cmd)
         cmd
           .execute(api, event)
-          .catch((e) => console.error("[الأسطورة جان] خطأ في ركوب:", e.message));
+          .catch((e) => console.error("[الأسطورة جان] خطأ في قصف:", e.message));
       return;
     }
 

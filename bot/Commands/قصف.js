@@ -251,7 +251,7 @@ async function sendTyping(api, threadID, isTyping) {
       await api.sendTypingIndicator(String(threadID), isTyping);
     }
   } catch (e) {
-    console.error(`[ركوب] خطأ typing:`, e.message || e);
+    console.error(`[قصف] خطأ typing:`, e.message || e);
   }
 }
 
@@ -273,21 +273,21 @@ async function spamLoop(api, threadID) {
       const text = botID ? getTextForBot(botID, cycleIndex) : getTextForCycle(cycleIndex);
       await api.sendMessage(text, threadID);
       console.log(
-        `[ركوب] ✍️ جريدة #${cycleIndex + 1} (كتابة ${(typingTime / 1000).toFixed(1)}ث) | تأخير ${(delay / 1000).toFixed(0)}ث`,
+        `[قصف] ✍️ جريدة #${cycleIndex + 1} (كتابة ${(typingTime / 1000).toFixed(1)}ث) | تأخير ${(delay / 1000).toFixed(0)}ث`,
       );
       await sleep(delay);
       cycleIndex++;
     } catch (e) {
-      console.error(`[ركوب] خطأ في الإرسال:`, e.message || e);
+      console.error(`[قصف] خطأ في الإرسال:`, e.message || e);
       await sendTyping(api, threadID, false);
       await sleep(5000);
     }
   }
-  console.log(`[ركوب] توقف الحلقة في ${threadID}`);
+  console.log(`[قصف] توقف الحلقة في ${threadID}`);
 }
 
 module.exports = {
-  name: "ركوب",
+  name: "قصف",
   createNewspaperTextProvider,
   sendTyping,
 
@@ -307,7 +307,7 @@ module.exports = {
     const threadID = String(event.threadID);
     const body = (event.body || "").trim();
 
-    if (body === "ركوب ايقاف" || body === "ركوب إيقاف") {
+    if (body === "قصف ايقاف" || body === "قصف إيقاف") {
       if (activeLoops.get(threadID)) {
         activeLoops.set(threadID, false);
         try {
@@ -321,10 +321,10 @@ module.exports = {
       return;
     }
 
-    if (body === "ركوب") {
+    if (body === "قصف") {
       if (activeLoops.get(threadID)) {
         try {
-          await api.sendMessage("⚠️ الجرائد تعمل بالفعل!", threadID);
+          await api.sendMessage("⚠️ القصف يعمل بالفعل!", threadID);
         } catch (e) {}
         return;
       }
@@ -360,13 +360,13 @@ module.exports = {
     for (const threadID of activeLoops.keys()) {
       activeLoops.set(threadID, false);
     }
-    console.log(`[ركوب] تم إيقاف جميع حلقات الإرسال (${activeLoops.size} جروب)`);
+    console.log(`[قصف] تم إيقاف جميع حلقات الإرسال (${activeLoops.size} جروب)`);
   },
 
   resumeAll(api) {
     for (const [threadID, active] of activeLoops.entries()) {
       if (active) {
-        console.log(`[ركوب] استئناف الحلقة في ${threadID} بعد الاتصال`);
+        console.log(`[قصف] استئناف الحلقة في ${threadID} بعد الاتصال`);
         spamLoop(api, threadID);
       }
     }
