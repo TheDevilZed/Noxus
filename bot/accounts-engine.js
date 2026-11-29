@@ -8,8 +8,10 @@ const LOGIN_OPTIONS = {
   autoMarkDelivery: false,
   autoMarkRead: false,
   forceLogin: false,
-  autoReconnect: false,
+  autoReconnect: true,
   online: true,
+  listenTyping: false,
+  updatePresence: false,
 };
 
 const RECONNECT_BASE_MS = 15000;
@@ -128,7 +130,7 @@ function createAccount({ id, name, onMessage, onEvent, log, fcaLogin }) {
   function onLoginResult(err, api) {
     account.loginInFlight = false;
     if (account.stopping) {
-      if (api && typeof api.stopListenMqtt === "function") {
+      if (api && typeof api.logout === "function") {
         try { api.logout(() => {}); } catch {}
       }
       return;
@@ -153,7 +155,6 @@ function createAccount({ id, name, onMessage, onEvent, log, fcaLogin }) {
     account.lastError = null;
     account.appState = api.getAppState();
     log.info("accounts", "تم تسجيل دخول الحساب", { id: account.id, name: account.name });
-    if (api.ctx && api.ctx.lastSeqId) api.ctx.firstListen = true;
     startListening();
   }
 
@@ -238,7 +239,7 @@ function stripMentionFromEvent(event, botID) {
 }
 
 function createAccountsEngine({ store, onMessage, onEvent, log, loginFn, contextFactory }) {
-  const fcaLogin = loginFn || require("ws3-fca").login;
+  const fcaLogin = loginFn || require("@eryxenxdev/fca-v2").login;
   const accounts = new Map();
   const makeContext = contextFactory || (() => null);
 

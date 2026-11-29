@@ -7,7 +7,7 @@
     "start": "node supervisor.js",
     "dev": "node supervisor.js",
     "test": "node --test \"test/*.test.js\"",
-    "postinstall": "node scripts/patch-ws3-fca.js"
+    "postinstall": "node scripts/postinstall.js"
   },
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
@@ -16,7 +16,7 @@
     "dotenv": "^17.4.2",
     "express": "^4.22.3",
     "openai": "6.49.0",
-    "ws3-fca": "^3.5.2",
+    "@eryxenxdev/fca-v2": "^1.0.2",
     "youtube-dl-exec": "^3.1.20",
     "ytpl": "^2.3.0"
   },

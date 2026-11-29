@@ -1,5 +1,5 @@
 const path = require("path");
-const { login } = require("ws3-fca");
+const { login } = require("@eryxenxdev/fca-v2");
 const { createCommandContext, loadCommands, handleMessage, handleEvent, commands, settingsStore } = require("./main");
 const { loadConfig, ConfigError } = require("./config");
 const { createLogger } = require("./logger");
@@ -24,8 +24,10 @@ const LOGIN_OPTIONS = {
   autoMarkDelivery: false,
   autoMarkRead: false,
   forceLogin: false,
-  autoReconnect: false,
+  autoReconnect: true,
   online: true,
+  listenTyping: false,
+  updatePresence: false,
 };
 
 let config;
@@ -221,7 +223,6 @@ function onLogin(err, api) {
   log.info("login", "تم تسجيل الدخول بنجاح");
   persistSession();
 
-  if (api.ctx && api.ctx.lastSeqId) api.ctx.firstListen = true;
   loadCommands();
   startListening(api);
 }
@@ -248,12 +249,6 @@ function startBot() {
 function pruneApiCaches(api) {
   if (!api) return;
   if (Array.isArray(api._msgQueue)) api._msgQueue = [];
-  for (const [cacheName, keep] of [["_messageCache", 50], ["_threadCache", 20]]) {
-    const cache = api[cacheName];
-    if (!cache) continue;
-    const keys = Object.keys(cache);
-    if (keys.length > keep) keys.slice(0, keys.length - keep).forEach((k) => delete cache[k]);
-  }
 }
 
 const memoryMonitor = createMemoryMonitor({
