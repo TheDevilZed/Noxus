@@ -1,6 +1,9 @@
 function createStopper(handle) {
   if (typeof handle === "function") return () => handle();
-  if (handle && typeof handle.stop === "function") return () => handle.stop();
+  if (!handle) return null;
+  if (typeof handle.stopListeningAsync === "function") return () => handle.stopListeningAsync();
+  if (typeof handle.stopListening === "function") return () => new Promise((resolve) => handle.stopListening(resolve));
+  if (typeof handle.stop === "function") return () => handle.stop();
   return null;
 }
 
