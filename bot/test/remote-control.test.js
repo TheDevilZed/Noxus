@@ -22,7 +22,7 @@ function createHarness(groups = [], { useDefaultGroups = false } = {}) {
   const commands = new Map([
     ["أوامر", { getCommandsMessage: () => "HELP COMMANDS" }],
     ...[
-      "ركوب",
+      "قصف",
       "ماهوراغا",
       "كاتش",
       "حذف كاتش",
@@ -31,7 +31,7 @@ function createHarness(groups = [], { useDefaultGroups = false } = {}) {
       "تثبيت",
       "رد",
       "يوت",
-      "زينوكس",
+      "حالة",
     ].map((name) => {
       const command = {
         async execute(_api, event) {

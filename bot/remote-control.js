@@ -5,9 +5,9 @@ const SESSION_TTL_MS = 10 * 60 * 1000;
 
 const REMOTE_ACTIONS = [
   {
-    title: "ركوب — تشغيل",
-    moduleName: "ركوب",
-    body: "ركوب",
+    title: "قصف — تشغيل",
+    moduleName: "قصف",
+    body: "قصف",
   },
   {
     title: "ماهوراغا — تشغيل",
@@ -57,9 +57,9 @@ const REMOTE_ACTIONS = [
     awaitImage: true,
   },
   {
-    title: "ركوب ايقاف — إيقاف الرسائل المتتابعة",
-    moduleName: "ركوب",
-    body: "ركوب ايقاف",
+    title: "قصف ايقاف — إيقاف الرسائل المتتابعة",
+    moduleName: "قصف",
+    body: "قصف ايقاف",
   },
   {
     title: "ماهوراغا ايقاف — إيقاف إرسال الجريدة",
@@ -90,9 +90,9 @@ const REMOTE_ACTIONS = [
     inputPrompt: "رد باسم المقطع الذي تريد البحث عنه وإرساله.",
   },
   {
-    title: "زينوكس — إرسال حالة البوت إلى الخاص",
-    moduleName: "زينوكس",
-    body: "زينوكس",
+    title: "حالة — إرسال حالة البوت إلى الخاص",
+    moduleName: "حالة",
+    body: "حالة",
     destination: "admin",
   },
   {
