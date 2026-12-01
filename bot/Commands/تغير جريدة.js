@@ -47,7 +47,7 @@ function createNewspaperCommand(newspaperService) {
       }
 
       await api.sendMessage(
-        "✅ تم حفظ الجريدة الجديدة للكل، وستُستخدم في ركوب وماهوراغا فوراً.",
+        "✅ تم حفظ الجريدة الجديدة للكل، وستُستخدم في قصف وماهوراغا فوراً.",
         event.threadID,
       );
     },
@@ -101,7 +101,7 @@ async function executeScoped(newspaperService, api, event, text) {
   }
 
   await api.sendMessage(
-    "✅ تم حفظ الجريدة الجديدة لهذا البوت فقط، وستُستخدم في ركوب وماهوراغا فوراً.",
+    "✅ تم حفظ الجريدة الجديدة لهذا البوت فقط، وستُستخدم في قصف وماهوراغا فوراً.",
     event.threadID,
   );
 }
