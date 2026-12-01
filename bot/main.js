@@ -3,6 +3,7 @@ const path = require("path");
 const { createRemoteControl } = require("./remote-control");
 const { deleteBotMessageOnAdminReaction } = require("./message-reactions");
 const { createBotSettingsStore, DEFAULT_SETTINGS } = require("./bot-settings-store");
+const { getSharedStats } = require("./stats-store");
 
 const REACTION_EMOJIS = ["🖤", "🥒", "☠️", "💀", "🔥"];
 const REACTION_MILESTONE = 568;
@@ -57,6 +58,30 @@ function createCommandContext() {
     console.log(
       `[الأسطورة جان] 📩 رسالة من ${senderID} في ${threadID}: "${body.substring(0, 60)}"`,
     );
+
+    const stats = getSharedStats();
+    stats.countMessage(senderID);
+    if (
+      [
+        "اوامر",
+        "أوامر",
+        "حالة",
+        "قصف",
+        "ماهوراغا",
+        "تثبيت",
+        "كاتش",
+        "حذف كاتش",
+        "السياجين",
+        "بانكاي",
+        "المؤقت",
+        "رد",
+        "يوت",
+      ].some(
+        (cmd) => body === cmd || body.startsWith(`${cmd} `),
+      )
+    ) {
+      stats.countCommand();
+    }
 
     if (/^زيد\s+(?:تشغيل|ايقاف|إيقاف)$/u.test(body)) {
       const zedCommand = commands.get("زيد");
